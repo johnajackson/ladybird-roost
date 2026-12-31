@@ -1,0 +1,61 @@
+name: Report a bug
+description: Tell us what went wrong in Roost for Ladybird.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Roost. Please [check existing issues](https://github.com/johnajackson/ladybird-roost/issues) first.
+        **This report will be public.** Remove personal details, private URLs, tokens and account information from text and screenshots.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Describe the problem and what you were trying to do.
+      placeholder: Checking the page size from the flag popup
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a public example page if it helps.
+      placeholder: |
+        1. Open a website.
+        2. Click the flag.
+        3. Choose Refresh.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: input
+    id: extension_version
+    attributes:
+      label: Roost version
+      description: Find this in Roost’s Updates screen.
+      placeholder: "0.2.4"
+    validations:
+      required: true
+  - type: input
+    id: ladybird_version
+    attributes:
+      label: Ladybird version
+      description: Include the build number from About Ladybird if available.
+    validations:
+      required: true
+  - type: input
+    id: operating_system
+    attributes:
+      label: Operating system and version
+      placeholder: macOS 15.5, Ubuntu 24.04, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots or additional context
+      description: Add a cropped screenshot or other details that might help reproduce the bug.

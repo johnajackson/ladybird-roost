@@ -1,0 +1,34 @@
+name: Request a feature
+description: Suggest a way to improve Roost for Ladybird.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Roost. Please [check existing issues](https://github.com/johnajackson/ladybird-roost/issues) first.
+        **This report will be public.** Remove personal details, private URLs, tokens and account information from text and screenshots.
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe the task and what makes it difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should Roost help?
+      description: Describe what you would like to happen and where in Roost you would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples or alternatives
+      description: Share a workaround, a mockup or a screenshot if useful.
+  - type: input
+    id: extension_version
+    attributes:
+      label: Roost version
+      description: Find this in Roost’s Updates screen.
+      placeholder: "0.2.4"
