@@ -7,17 +7,27 @@ Roost adds a flag to the [Ladybird](https://ladybird.org/) toolbar showing the e
 ## Installation
 
 1. Download [`roost.zip`](https://github.com/johnajackson/ladybird-roost/releases/latest/download/roost.zip) and leave it zipped.
-2. In Ladybird, choose **Extensions → Install from file…**.
+2. In Ladybird, choose **Extensions → Install or update from file…**.
 3. Select the ZIP file and review the requested permissions.
 4. Open a website and look for the flag in the toolbar.
 
 The current build is unsigned. Ladybird may block installation if your browser requires signed extensions.
 
-If you’re packaging the extension from source, zip the contents of the extension directory so that `manifest.json` sits at the root of the archive.
+If you’re packaging the extension from source, run `python3 package.py` to build `roost.zip`. Run `node tests/toolbar.cjs` and `node tests/updates.cjs` for offline tests.
+
+## Automatic updates
+
+Click the flag or globe and choose **Updates**. Roost checks GitHub for stable releases every 24 hours by default. A new version appears in the tooltip and report. You can turn these notices off or use **Check now** at any time.
+
+Turn on **Download updates automatically** to save new ZIPs to your downloads folder. Downloads are optional. Roost checks the ZIP against GitHub’s SHA-256 checksum before saving it. Choose **Extensions → Install or update from file…** to install each downloaded version. Keep the existing extension installed to preserve settings. A checksum verifies file integrity and does not sign the extension.
+
+For a release, match the GitHub tag to the manifest version, for example `v0.2.3`, and attach `roost.zip` to the stable release. Forks should change the update source in `background.js` before distribution.
 
 ## Using the extension
 
-The flag updates as you browse. Click it to open the report for the current tab. The top of the panel shows the hostname, estimated country, resolved IP address, and HTTP protocol when available.
+Hover over the flag to see the estimated country and resolved IP address. Click the flag or globe to open the full report, including page timings, size, resources and HTTP protocol when available.
+
+After you open the report, hovering also shows the last measured load time and page size when available. Roost keeps this snapshot in memory for that tab until you navigate, reload or close it.
 
 Click **Refresh** to update the report without reloading the website. Try it after scrolling through an image gallery to see how newly loaded images affect the page size.
 
@@ -59,12 +69,15 @@ A content delivery network (CDN), reverse proxy, or distributed hosting service 
 - **Tabs** lets the extension update the toolbar icon when you navigate or switch tabs.
 - **Active tab** lets it read the page’s performance data locally while the popup is open.
 - **Location lookups** send public website hostnames to Google Public DNS and resolved IP addresses to IPWhois. These lookups happen as you browse, even if you never open the popup.
+- **Updates** use alarms for scheduled checks, local storage for preferences and release status, and downloads to save the ZIP. GitHub receives release requests without cookies, website details or page measurements. Automatic checks can be disabled.
 
 The extension does not send URL paths, query strings, cookies, or performance measurements to either service. It includes no advertising or analytics.
 
 ## Contributing
 
-Bug reports, feature requests, and pull requests are welcome. For a bug report, please include your Ladybird version, operating system, steps to reproduce the issue, and a screenshot if helpful. Remove any private details before sharing.
+[Report a bug](https://github.com/johnajackson/ladybird-roost/issues/new?template=bug-report.yml) · [Request a feature](https://github.com/johnajackson/ladybird-roost/issues/new?template=feature-request.yml)
+
+You can also click the flag or globe and use the buttons at the bottom of the report. Roost opens GitHub in a new tab with the extension version filled in. It leaves website details and performance measurements out of the link. Submitted issues are public, so remove private details from screenshots.
 
 ## Credits
 

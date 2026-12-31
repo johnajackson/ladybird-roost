@@ -36,6 +36,14 @@ function locationInfo(result, host) {
   el("flag").src = place ? "flags/" + place.code.toLowerCase() + ".png" : "flags/globe.png";
 }
 
+function updateTooltip(tabId, pageId, data) {
+  const summary = [
+    Number.isFinite(data.load) && `Load time: ${duration(data.load)}`,
+    data.measured && `Page size: ${size(data)}`,
+  ].filter(Boolean).join(" · ");
+  browser.runtime.sendMessage({ type: "report-summary", tabId, pageId, summary }).catch(() => {});
+}
+
 function paint(data) {
   el("metrics").hidden = false;
   el("protocol").textContent = ({ h2: "HTTP/2", h3: "HTTP/3" })[data.protocol] ||
@@ -92,7 +100,8 @@ async function refresh() {
     el("host").title = host;
     el("protocol").textContent = "";
     // Resolve the flag and measure independently, even when the IP provider is slow.
-    browser.runtime.sendMessage({ type: "site-country" }).catch(() => null).then(result => {
+    const country = browser.runtime.sendMessage({ type: "site-country" }).catch(() => null);
+    country.then(result => {
       if (current === revision) locationInfo(result, host);
     });
     const [data] = await browser.tabs.executeScript(tab.id, {
@@ -101,7 +110,15 @@ async function refresh() {
     if (current !== revision) return;
     if (!data || data.host !== host) throw new Error("Missing page data");
     paint(data);
-    if (data.loading) timer = setTimeout(refresh, 800);
+    if (data.loading) {
+      timer = setTimeout(refresh, 800);
+      return;
+    }
+    country.then(result => {
+      if (current === revision && result?.host === host && result.pageId) {
+        updateTooltip(tab.id, result.pageId, data);
+      }
+    });
   } catch {
     if (current !== revision) return;
     el("metrics").hidden = true;
@@ -114,4 +131,23 @@ async function refresh() {
 
 el("flag").addEventListener("error", () => { el("flag").src = "flags/globe.png"; }, { once: true });
 el("refresh").addEventListener("click", refresh);
+for (const button of document.querySelectorAll(".feedback button")) {
+  button.onclick = async () => {
+    const opened = await browser.runtime.sendMessage({
+      type: "open-feedback", form: button.dataset.form,
+    }).catch(() => false);
+    if (!opened) message("Couldn’t open GitHub. Visit Issues in johnajackson/ladybird-roost.");
+  };
+}
+el("updates").onclick = () => browser.runtime.openOptionsPage().catch(() => {
+  message("Open Roost’s settings in Ladybird’s Extensions menu.");
+});
+function updateLabel(version) {
+  el("updates").textContent = version ? "Update · v" + version : "Updates";
+  el("updates").classList.toggle("available", Boolean(version));
+}
+browser.storage.local.get("updateNotice").then(data => updateLabel(data.updateNotice));
+browser.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.updateNotice) updateLabel(changes.updateNotice.newValue);
+});
 refresh();

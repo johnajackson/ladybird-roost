@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extension updates</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; background:#13101e; color:#f7f4ff; font:15px/1.5 system-ui,sans-serif }
+main { width:min(100% - 36px,568px); margin:clamp(26px,9vh,96px) auto 40px }
+header, label, nav, .release { display:flex; gap:14px; align-items:center }
+header { margin-bottom:26px }
+img { width:32px; height:32px }
+h1 { margin:0; font-size:25px; letter-spacing:-.8px; font-weight:630 }
+code { margin-left:auto; color:#ccc2e2; font:13px ui-monospace,monospace }
+section { background:#211b31; border:1px solid #3b324f; border-radius:14px; margin-bottom:18px; padding:0 22px }
+section:first-of-type { padding-block:22px }
+h2 { font-size:19px; margin:0; letter-spacing:-.3px }
+.release { gap:10px }
+.release::before { content:""; width:9px; height:9px; border-radius:50%; background:#84e6c9 }
+.release[data-status=error]::before { background:#ffaf86 }
+.release[data-status=idle]::before { background:#bba4fe }
+p, small { display:block; color:#bdb4d1; font-size:13px; margin:4px 0 0 }
+#detail { overflow-wrap:anywhere; color:#e4dcf6; margin-top:10px }
+#error { color:#ffbfab; margin-top:10px }
+nav { margin-top:20px; flex-wrap:wrap; gap:10px 14px }
+button, a { cursor:pointer; font:600 13px system-ui,sans-serif; color:#d6bdff }
+button { border:1px solid #59486f; border-radius:8px; background:#302540; padding:10px 14px }
+button:first-child, button[hidden]+button { background:#cfb4ff; border-color:#cfb4ff; color:#231739 }
+a { margin-left:auto; text-underline-offset:3px }
+button:hover, a:hover { filter:brightness(1.12) }
+button:disabled, input:disabled { opacity:.6; cursor:wait }
+label { justify-content:space-between; padding:17px 0; cursor:pointer; font-weight:560 }
+label+label { border-top:1px solid #3b324f }
+small { margin-top:2px; font-weight:400 }
+input { appearance:none; flex:none; margin:0; width:40px; height:23px; padding:3px; border-radius:20px; background:#5e556d; cursor:pointer }
+input::before { display:block; content:""; border-radius:50%; width:17px; height:17px; background:white }
+input:checked { background:#c6a7ff }
+input:checked::before { transform:translateX(17px); background:#281842 }
+:focus-visible { outline:2px solid #99eada; outline-offset:4px }
+footer { padding:0 4px }
+[hidden] { display:none }
+@media(max-width:480px){ header{gap:8px} h1{font-size:20px} a{margin-left:0} section{padding-inline:15px} }
+</style>
+<script src="settings.js" defer></script>
+</head>
+<body>
+<main>
+  <header><img alt="" id="icon"><h1 id="heading">Updates</h1><code id="version"></code></header>
+  <section>
+    <div class="release" data-status="idle"><h2 role="status" id="status">Loading update settings…</h2></div>
+    <p id="last"></p>
+    <p id="detail" hidden></p>
+    <p id="error" role="alert" hidden></p>
+    <nav>
+      <button id="save" hidden>Download ZIP</button>
+      <button id="check" disabled>Check now</button>
+      <a id="notes" target="_blank" rel="noopener noreferrer" hidden>Release notes</a>
+    </nav>
+  </section>
+  <section aria-label="Update preferences">
+    <label><span>Check automatically<small>Look for a new GitHub release every 24 hours.</small></span><input type="checkbox" role="switch" id="automatic" disabled></label>
+    <label><span>Download updates automatically<small>Save a verified ZIP when a check finds an update.</small></span><input type="checkbox" role="switch" id="download" disabled></label>
+    <label><span>Show update indicator<small id="indicator"></small></span><input type="checkbox" role="switch" id="notify" disabled></label>
+  </section>
+  <footer><p>To finish an update, choose <strong>Extensions → Install or update from file…</strong> in Ladybird and select the ZIP. Keep the existing extension installed to preserve your settings.</p></footer>
+</main>
+</body>
+</html>

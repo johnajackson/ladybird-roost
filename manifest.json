@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Roost",
-  "version": "0.2.1",
-  "description": "Shows the estimated country of a website\u2019s IP address. Click the flag for load time, page size and resource details.",
+  "version": "0.2.4",
+  "description": "Shows the estimated country of a website’s IP address. Click the flag for load time, page size and resource details.",
   "browser_specific_settings": {
     "gecko": {
       "id": "site-country@local.invalid"
@@ -12,7 +12,12 @@
     "tabs",
     "activeTab",
     "https://dns.google/*",
-    "https://ipwho.is/*"
+    "https://ipwho.is/*",
+    "alarms",
+    "downloads",
+    "storage",
+    "https://api.github.com/*",
+    "https://release-assets.githubusercontent.com/*"
   ],
   "icons": {
     "32": "flags/globe.png"
@@ -20,14 +25,19 @@
   "background": {
     "scripts": [
       "lookup.js",
-      "background.js"
+      "background.js",
+      "updates.js"
     ]
   },
   "page_action": {
-    "default_title": "Roost",
+    "default_title": "Roost · Click for load time, page size and resources",
     "default_icon": {
       "32": "flags/globe.png"
     },
     "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "updates.html",
+    "open_in_tab": true
   }
 }

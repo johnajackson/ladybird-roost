@@ -47,6 +47,8 @@ button:disabled { opacity: .55; }
 .connection { margin-block: 10px 13px; font: 11px/1.4 ui-monospace, monospace; gap: 8px; }
 #address { overflow-wrap: anywhere; }
 #protocol { color: var(--accent); flex: none; }
+#updates { margin-left: auto; flex: none; padding: 3px 6px; font-size: 11px; }
+#updates.available { color: var(--mint); border-color: var(--mint); }
 #protocol:not(:empty)::before { content: '·'; margin-right: 8px; color: var(--muted); }
 .primary { padding: 13px 0; border-radius: 10px; background: var(--panel); }
 .primary div { flex: 1; padding: 0 14px; }
@@ -70,3 +72,5 @@ dt i { width: 7px; height: 7px; border-radius: 2px; }
 #coverage { margin-top: 8px; }
 #status { padding: 12px 0 16px; }
 footer { padding: 11px 16px 13px; border-top: 1px solid var(--line); }
+.feedback { display: flex; gap: 8px; margin-bottom: 10px; }
+.feedback button { flex: 1; padding: 7px 10px; }

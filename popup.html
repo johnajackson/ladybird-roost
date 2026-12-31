@@ -19,6 +19,7 @@
   <div class="connection">
     <span id="address">IP unavailable</span>
     <span id="protocol"></span>
+    <button id="updates" type="button">Updates</button>
   </div>
   <main>
     <p id="status" role="status">Reading page measurements…</p>
@@ -43,6 +44,12 @@
       </section>
     </div>
   </main>
-  <footer>Location is estimated from DNS. A CDN can hide the origin server.</footer>
+  <footer>
+    <div class="feedback">
+      <button type="button" data-form="bug-report" title="Open the public form on GitHub in a new tab">Report a bug</button>
+      <button type="button" data-form="feature-request" title="Open the public form on GitHub in a new tab">Request a feature</button>
+    </div>
+    Location is estimated from DNS. A CDN can hide the origin server.
+  </footer>
 </body>
 </html>
