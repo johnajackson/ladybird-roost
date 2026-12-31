@@ -2,9 +2,11 @@
 
 Roost adds a flag to the [Ladybird](https://ladybird.org/) toolbar showing the estimated country of the website’s IP address. Click the flag to see the IP address, how quickly the page loaded, and which resources account for its size.
 
+**[Download Roost for Ladybird (.zip)](https://github.com/johnajackson/ladybird-roost/releases/latest/download/roost.zip)** · [Release notes](https://github.com/johnajackson/ladybird-roost/releases/latest)
+
 ## Installation
 
-1. Download `roost.zip` and leave it zipped.
+1. Download [`roost.zip`](https://github.com/johnajackson/ladybird-roost/releases/latest/download/roost.zip) and leave it zipped.
 2. In Ladybird, choose **Extensions → Install from file…**.
 3. Select the ZIP file and review the requested permissions.
 4. Open a website and look for the flag in the toolbar.
