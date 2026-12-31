@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark light">
+  <title>Roost</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img id="flag" src="flags/globe.png" width="36" height="36" alt="">
+    <div class="identity">
+      <h1 id="host">Roost</h1>
+      <p id="country">Looking up location…</p>
+    </div>
+    <button id="refresh" type="button" title="Read the latest measurements without reloading">Refresh</button>
+  </header>
+  <div class="connection">
+    <span id="address">IP unavailable</span>
+    <span id="protocol"></span>
+  </div>
+  <main>
+    <p id="status" role="status">Reading page measurements…</p>
+    <div id="metrics" hidden>
+      <div class="primary">
+        <div><span>Load time</span><strong id="load"></strong></div>
+        <div><span>Page size</span><strong id="size"></strong></div>
+      </div>
+      <section>
+        <h2>Page timing</h2>
+        <dl id="timing">
+          <div><dt>Time to first byte</dt><dd id="firstByte"></dd></div>
+          <div><dt>First contentful paint</dt><dd id="firstContent"></dd></div>
+          <div><dt>DOM ready</dt><dd id="domReady"></dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Resources <span id="count"></span></h2>
+        <div id="bar" aria-hidden="true"></div>
+        <dl id="groups"></dl>
+        <p id="coverage"></p>
+      </section>
+    </div>
+  </main>
+  <footer>Location is estimated from DNS. A CDN can hide the origin server.</footer>
+</body>
+</html>
