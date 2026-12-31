@@ -1,10 +1,10 @@
-# Site Country
+# Roost
 
-Site Country adds a flag to the [Ladybird](https://ladybird.org/) toolbar showing the estimated country of the website’s IP address. Click the flag to see the IP address, how quickly the page loaded, and which resources account for its size.
+Roost adds a flag to the [Ladybird](https://ladybird.org/) toolbar showing the estimated country of the website’s IP address. Click the flag to see the IP address, how quickly the page loaded, and which resources account for its size.
 
 ## Installation
 
-1. Download `site-country-ladybird.zip` and leave it zipped.
+1. Download `roost.zip` and leave it zipped.
 2. In Ladybird, choose **Extensions → Install from file…**.
 3. Select the ZIP file and review the requested permissions.
 4. Open a website and look for the flag in the toolbar.
@@ -48,7 +48,7 @@ Measurements cover the current top-level document. They exclude resources record
 
 ## How location estimates work
 
-Site Country uses [Google Public DNS](https://developers.google.com/speed/public-dns) to resolve the hostname. It looks up the first public IPv4 address through [IPWhois](https://ipwhois.io/), falling back to IPv6 when needed. Results are cached temporarily in memory.
+Roost uses [Google Public DNS](https://developers.google.com/speed/public-dns) to resolve the hostname. It looks up the first public IPv4 address through [IPWhois](https://ipwhois.io/), falling back to IPv6 when needed. Results are cached temporarily in memory.
 
 A content delivery network (CDN), reverse proxy, or distributed hosting service can put the resolved address in a different country from the origin server. The flag may also differ from the location of the server that handled your particular request.
 
@@ -68,4 +68,4 @@ Bug reports, feature requests, and pull requests are welcome. For a bug report, 
 
 Country flags come from [flag-icons](https://github.com/lipis/flag-icons) under the MIT license. The extension includes the license in `FLAG-ICONS-LICENSE.txt`.
 
-Site Country is an independent project and is not affiliated with the Ladybird Browser Initiative.
+Roost is an independent project and is not affiliated with the Ladybird Browser Initiative.
